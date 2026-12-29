@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Техническое задание.md",
+                "file": "MVP.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Техническое задание"
+              "title": "MVP"
             }
           }
         ]
@@ -86,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "116ba97bee2287d3",
@@ -194,7 +193,8 @@
   },
   "active": "6d31a4d0cb58ca15",
   "lastOpenFiles": [
-    "Пользовательский сценарий.md",
-    "Техническое задание.md"
+    "Техническое задание.md",
+    "MVP.md",
+    "Пользовательский сценарий.md"
   ]
 }
