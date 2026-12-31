@@ -1,111 +1,365 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* {
+    margin: 0;
+    padding: 0;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html,
+body,
+#root {
+    min-height: 100vh;
 }
 
 body {
-  margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: inherit;
+    font-weight: inherit;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+:root {
+  /* =========================================
+     ШРИФТЫ
+  ========================================= */
+
+  --font-main: "Montserrat", sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-4xl: 3rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+
+  /* =========================================
+     ЦВЕТА — ТЁМНАЯ ТЕМА
+  ========================================= */
+
+  --color-primary: #5682fb;
+  --color-primary-hover: #426ee6;
+  --color-primary-active: #315bd1;
+  --color-primary-light: #83a2ff;
+
+  --color-bg: #050510;
+  --color-bg-secondary: #10101b;
+  --color-bg-tertiary: #151520;
+
+  --color-surface: #1b1b25;
+  --color-surface-hover: #242431;
+  --color-surface-active: #2c2c3a;
+
+  --color-text: #f4f5f7;
+  --color-text-secondary: #a1a1b5;
+  --color-text-muted: #737389;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #2d2d3d;
+  --color-border-hover: #44445a;
+
+  --color-success: #36c98f;
+  --color-success-bg: #14382f;
+
+  --color-warning: #f5b942;
+  --color-warning-bg: #3a3019;
+
+  --color-danger: #f45b69;
+  --color-danger-hover: #dc4553;
+  --color-danger-bg: #3b2029;
+
+  --color-info: #5682fb;
+  --color-info-bg: #1c2c50;
+
+  --color-overlay: rgb(0 0 0 / 65%);
+  --color-focus: #83a2ff;
+
+
+  /* =========================================
+     АДАПТИВНЫЕ ОТСТУПЫ
+  ========================================= */
+
+  --space-1: clamp(0.125rem, 0.25vw, 0.25rem);
+  --space-2: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-3: clamp(0.5rem, 0.75vw, 0.75rem);
+  --space-4: clamp(0.75rem, 1vw, 1rem);
+  --space-5: clamp(1rem, 1.25vw, 1.25rem);
+  --space-6: clamp(1rem, 1.5vw, 1.5rem);
+  --space-7: clamp(1.25rem, 2vw, 2rem);
+  --space-8: clamp(1.5rem, 2.5vw, 2.5rem);
+  --space-9: clamp(2rem, 3vw, 3rem);
+  --space-10: clamp(2.5rem, 4vw, 4rem);
+  --space-11: clamp(3rem, 5vw, 5rem);
+  --space-12: clamp(4rem, 6vw, 6rem);
+
+
+  /* =========================================
+     АДАПТИВНЫЕ РАЗМЕРЫ ШРИФТОВ
+  ========================================= */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+
+  --text-md: clamp(1rem, 1.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 2vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 3vw, 2rem);
+  --text-3xl: clamp(2rem, 4vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 5vw, 3rem);
+  --text-5xl: clamp(2.5rem, 6vw, 4rem);
+
+
+  /* =========================================
+     КОНТЕЙНЕРЫ И СТРУКТУРА СТРАНИЦЫ
+  ========================================= */
+
+  --container-width: 75rem;
+  --container-wide: 90rem;
+  --container-narrow: 48rem;
+
+  --container-padding: clamp(1rem, 4vw, 3rem);
+
+  --sidebar-width: 16rem;
+  --sidebar-collapsed-width: 4.5rem;
+  --header-height: 4.5rem;
+
+  --page-padding: clamp(1rem, 3vw, 2.5rem);
+  --section-gap: clamp(2rem, 5vw, 5rem);
+  --card-gap: clamp(0.75rem, 2vw, 1.5rem);
+  --card-padding: clamp(1rem, 2.5vw, 2rem);
+
+
+  /* =========================================
+     СКРУГЛЕНИЯ
+  ========================================= */
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 50%;
+  --radius-pill: 9999px;
+
+
+  /* =========================================
+     КНОПКИ И ФОРМЫ
+  ========================================= */
+
+  --button-height-sm: 2rem;
+  --button-height: 2.75rem;
+  --button-height-lg: 3.25rem;
+
+  --input-height: 3rem;
+  --textarea-min-height: 7.5rem;
+
+  --control-padding-x: clamp(0.75rem, 1.5vw, 1.25rem);
+  --control-radius: var(--radius-sm);
+  --control-gap: 0.5rem;
+
+  --icon-size-sm: 1rem;
+  --icon-size: 1.25rem;
+  --icon-size-lg: 1.5rem;
+  --icon-size-xl: 2rem;
+
+
+  /* =========================================
+     ТАБЛИЦЫ И ДОКУМЕНТЫ
+  ========================================= */
+
+  --table-row-height: 3.5rem;
+  --table-cell-padding: clamp(0.75rem, 1.5vw, 1.25rem);
+
+  --document-preview-width: 50rem;
+  --document-preview-height: 70vh;
+
+  --modal-width-sm: 25rem;
+  --modal-width: 40rem;
+  --modal-width-lg: 60rem;
+
+
+  /* =========================================
+     ТЕНИ
+  ========================================= */
+
+  --shadow-sm:
+    0 0.125rem 0.5rem rgb(0 0 0 / 10%);
+
+  --shadow-md:
+    0 0.25rem 1rem rgb(0 0 0 / 20%);
+
+  --shadow-lg:
+    0 0.5rem 2rem rgb(0 0 0 / 30%);
+
+  --shadow-xl:
+    0 1rem 3rem rgb(0 0 0 / 40%);
+
+  --shadow-focus:
+    0 0 0 0.2rem rgb(86 130 251 / 25%);
+
+
+  /* =========================================
+     АНИМАЦИИ
+  ========================================= */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  --transition-color: color 150ms ease;
+  --transition-background: background-color 150ms ease;
+  --transition-transform: transform 250ms ease;
+
+
+  /* =========================================
+     Z-INDEX
+  ========================================= */
+
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-sidebar: 400;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+
+
+  /* =========================================
+     ДОПОЛНИТЕЛЬНЫЕ ПАРАМЕТРЫ
+  ========================================= */
+
+  --border-width: 1px;
+
+  --opacity-disabled: 0.5;
+  --opacity-hover: 0.85;
+
+  --aspect-ratio-video: 16 / 9;
+  --aspect-ratio-square: 1 / 1;
+  --aspect-ratio-card: 4 / 3;
+
+  --scrollbar-width: 0.375rem;
+
+  color-scheme: dark;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+
+/* =========================================
+   СВЕТЛАЯ ТЕМА
+========================================= */
+
+[data-theme="light"] {
+  --color-primary: #426ee6;
+  --color-primary-hover: #315bd1;
+  --color-primary-active: #2449b5;
+  --color-primary-light: #6b91fa;
+
+  --color-bg: #f5f6fa;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #edf0f7;
+
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0f2f8;
+  --color-surface-active: #e5e9f2;
+
+  --color-text: #171724;
+  --color-text-secondary: #55556b;
+  --color-text-muted: #737389;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e0e3eb;
+  --color-border-hover: #c4cad8;
+
+  --color-success: #16865e;
+  --color-success-bg: #e1f7ed;
+
+  --color-warning: #a56a08;
+  --color-warning-bg: #fff2d6;
+
+  --color-danger: #dc4553;
+  --color-danger-hover: #bd3442;
+  --color-danger-bg: #fde8eb;
+
+  --color-info: #426ee6;
+  --color-info-bg: #e4ecff;
+
+  --color-overlay: rgb(20 20 35 / 45%);
+  --color-focus: #426ee6;
+
+  --shadow-sm:
+    0 0.125rem 0.5rem rgb(20 20 35 / 6%);
+
+  --shadow-md:
+    0 0.25rem 1rem rgb(20 20 35 / 10%);
+
+  --shadow-lg:
+    0 0.5rem 2rem rgb(20 20 35 / 15%);
+
+  --shadow-xl:
+    0 1rem 3rem rgb(20 20 35 / 20%);
+
+  --shadow-focus:
+    0 0 0 0.2rem rgb(66 110 230 / 20%);
+
+  color-scheme: light;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+body {
+    font-family: var(--font-main);
+    line-height: var(--line-height-normal);
 }
