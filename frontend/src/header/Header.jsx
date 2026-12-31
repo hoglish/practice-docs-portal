@@ -1,7 +1,9 @@
 import styles from "./Header.module.css";
 import logo from "../assets/header/logo.svg";
 import notif from "../assets/header/notif.svg";
-import theme from "../assets/header/theme.svg";
+import themeIco from "../assets/header/theme.svg";
+import { NavLink } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 import { StudentSection } from "./studentSection/StudentSection";
 import { ManagerSection } from "./managerSection/ManagerSection";
@@ -17,6 +19,21 @@ export function Header({user}){
     } else if (user.roleName === "администратор") {
         Section = AdminSection;
     }
+
+    const [theme, setTheme] = useState(() => {
+        return localStorage.getItem("theme") || "dark";
+    });
+
+    useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme((prevTheme) =>
+            prevTheme === "dark" ? "light" : "dark"
+        );
+    };
 
     return(
         <header className={styles.header}>
@@ -44,17 +61,21 @@ export function Header({user}){
 
             <div className={styles.header__add}>
                 <p className={styles.add__name}>ДОПОЛНИТЕЛЬНО</p>
-                <div className={styles["add__notif"]}>
+                <NavLink to="/notifications" className={styles["add__notif"]}>
                                 <img src={notif} alt="Иконка уведомления" />
                                 <p className={styles.notif__name}>Уведомления</p>
-                            </div>
+                            </NavLink>
             </div>
 
             <div className={styles.header__footer}>
-                <div className={styles["footer__change-theme"]}>
-                    <img src={theme} alt="Иконка уведомления" />
-                    <p className={styles.notif__name}>Сменить тему</p>
-                </div>
+                <button
+        className={styles["footer__change-theme"]}
+        onClick={toggleTheme}
+        type="button"
+    >
+        <img src={themeIco} alt="" />
+        <p className={styles.notif__name}>Сменить тему</p>
+    </button>
                 <p className={styles.footer__desc}>IT.Москва · Колледж</p>
             </div>
 

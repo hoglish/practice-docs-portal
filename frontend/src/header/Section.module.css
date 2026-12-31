@@ -1,0 +1,76 @@
+.student-section__my-practice{
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4);
+    align-items: center;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.my-practice__name{
+    color: inherit;
+    font-size: var(--text-normal);
+}
+
+.student-section{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.student-section__my-practice:hover{
+    background-color: var(--color-info-bg);
+    color: var(--color-primary);
+}
+
+.student-section__my-practice img {
+    width: var(--icon-size);
+    height: var(--icon-size);
+
+    transition: filter var(--transition-fast);
+}
+
+.student-section__my-practice img {
+    filter: invert(70%) sepia(12%) saturate(700%)
+        hue-rotate(205deg) brightness(90%) contrast(85%);
+}
+
+.student-section__my-practice:hover img {
+    filter: invert(45%) sepia(90%) saturate(1500%)
+        hue-rotate(210deg) brightness(100%) contrast(98%);
+}
+
+.student-section__my-practice_active {
+    background-color: var(--color-info-bg);
+    color: var(--color-primary);
+}
+
+.student-section__my-practice_active .my-practice__name {
+    font-weight: var(--font-weight-semibold);
+}
+
+.student-section__my-practice_active img {
+    filter: invert(45%) sepia(90%) saturate(1500%)
+        hue-rotate(210deg) brightness(100%) contrast(98%);
+}
+
+/* Фокус при переходе через Tab */
+.student-section__my-practice:focus-visible {
+    background-color: var(--color-info-bg);
+    color: var(--color-primary);
+
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Иконка при фокусе */
+.student-section__my-practice:focus-visible img {
+    filter: invert(45%) sepia(90%) saturate(1500%)
+        hue-rotate(210deg) brightness(100%) contrast(98%);
+}

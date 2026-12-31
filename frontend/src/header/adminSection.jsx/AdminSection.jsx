@@ -1,4 +1,4 @@
-import styles from "./AdminSection.module.css";
+import styles from "../Section.module.css";
 import home from "../../assets/header/userSection/home.svg";
 import play from "../../assets/header/userSection/play.svg";
 import docs from "../../assets/header/userSection/docs.svg";
