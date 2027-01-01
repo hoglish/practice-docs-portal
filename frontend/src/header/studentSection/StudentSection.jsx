@@ -3,7 +3,7 @@ import home from "../../assets/header/userSection/home.svg";
 import play from "../../assets/header/userSection/play.svg";
 import docs from "../../assets/header/userSection/docs.svg";
 import statement from "../../assets/header/userSection/statement.svg";
-
+import quest from "../../assets/header/userSection/quest.svg"
 
 
 export function StudentSection() {
@@ -27,6 +27,11 @@ export function StudentSection() {
             <div className={styles["student-section__my-practice"]}>
                 <img src={statement} alt="Иконка заявления" />
                 <p className={styles["my-practice__name"]}>Заявление</p>
+            </div>
+
+            <div className={styles["student-section__my-practice"]}>
+                <img src={quest} alt="Иконка заявления" />
+                <p className={styles["my-practice__name"]}>Вопросы по практике</p>
             </div>
 
         </div>

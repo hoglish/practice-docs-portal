@@ -64,7 +64,7 @@ export function Header({user}){
                 <NavLink to="/notifications" className={styles["add__notif"]}>
                                 <img src={notif} alt="Иконка уведомления" />
                                 <p className={styles.notif__name}>Уведомления</p>
-                            </NavLink>
+                </NavLink>
             </div>
 
             <div className={styles.header__footer}>
